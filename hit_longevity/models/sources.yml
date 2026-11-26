@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: charts
+    database: ena-spoticharts
+    schema: charts
+    tables:
+      - name: songs_daily
+      - name: songs

@@ -1,0 +1,6 @@
+.venv/
+logs/
+hit_longevity/target/
+hit_longevity/dbt_packages/
+hit_longevity/logs/
+.DS_Store

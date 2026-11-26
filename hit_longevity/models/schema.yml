@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_song_uris
+    description: "One row per Spotify ID (uri), linked to its song's main ID (track_uri)."
+    columns:
+      - name: uri
+        description: "A Spotify track ID. A song can have several."
+        data_tests:
+          - unique
+          - not_null
+      - name: track_uri
+        description: "The song's main ID, used to merge single and album versions."
+        data_tests:
+          - not_null
+
+  - name: stg_charts
+    description: "Cleaned daily chart rows, one per song per country per date, with IDs merged."
+    columns:
+      - name: chart_row_key
+        description: "Song + country + date. Must be unique."
+        data_tests:
+          - unique
+          - not_null
+      - name: track_id
+        data_tests:
+          - not_null
+      - name: chart_rank
+        data_tests:
+          - not_null
+    
+  - name: int_chart_runs
+    description: "One row per unbroken chart run (song + country + start date)."
+    columns:
+      - name: run_key
+        data_tests:
+          - unique
+          - not_null
+      - name: run_days
+        data_tests:
+          - not_null
+
+  - name: mart_song_longevity
+    description: "One row per song per country, with chart longevity measures and censoring flags."
+    columns:
+      - name: song_region_key
+        data_tests:
+          - unique
+          - not_null
+      - name: debut_run_days
+        data_tests:
+          - not_null
