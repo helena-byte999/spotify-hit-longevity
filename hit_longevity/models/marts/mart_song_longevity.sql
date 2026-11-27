@@ -8,8 +8,9 @@ WITH runs AS (
       PARTITION BY track_id, region ORDER BY run_start
     ) AS run_number  -- 1 = the song's debut run
   FROM {{ ref('int_chart_runs') }}
-)
+),
 
+songs AS (
 SELECT
   CONCAT(track_id, '|', region)             AS song_region_key,
   track_id,
@@ -34,3 +35,20 @@ SELECT
   LOGICAL_OR(still_charting)                AS still_charting
 FROM runs
 GROUP BY track_id, region
+)
+
+SELECT
+  *,
+  CASE
+    WHEN debut_rank <= 10 THEN '1. Top 10'
+    WHEN debut_rank <= 50 THEN '2. 11-50'
+    ELSE '3. 51-200'
+  END AS debut_group,
+  CASE
+    WHEN total_chart_days <= 7   THEN '1. 1 week or less'
+    WHEN total_chart_days <= 28  THEN '2. 1-4 weeks'
+    WHEN total_chart_days <= 90  THEN '3. 1-3 months'
+    WHEN total_chart_days <= 365 THEN '4. 3-12 months'
+    ELSE '5. Over a year'
+  END AS chart_life
+FROM songs
